@@ -1,8 +1,6 @@
 export const SITE = {
-  name: 'NIALL OBYRNES',
+  name: 'Niall Ó Broin',
   description: 'Photographs from mountains, oceans and elsewhere.',
-  // Contact form endpoint (Formspree). Replace with your form id URL if needed.
-  contactAction: 'https://formspree.io/nobyrnes@icloud.com',
 };
 
 // Flip to true to publish the blog (adds the nav link and builds /blog).

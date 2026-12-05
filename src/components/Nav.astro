@@ -6,7 +6,6 @@ const chapters = (await loadChapters());
 const links = [
   ...chapters.map((c) => ({ label: c.name, href: c.isHome ? '/' : `/${c.slug}/` })),
   ...(BLOG_ENABLED ? [{ label: 'Blog', href: '/blog/' }] : []),
-  { label: 'Contact', href: '/contact/' },
 ];
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 ---

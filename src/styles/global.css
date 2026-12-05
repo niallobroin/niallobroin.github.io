@@ -83,18 +83,6 @@ html.gallery { scroll-snap-type: y mandatory; background: #111; }
 .page { max-width: 770px; margin: 0 auto; padding: calc(var(--nav-h) + 60px) 20px 80px; }
 .page h1 { text-transform: uppercase; font-size: 26px; letter-spacing: 1px; }
 
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.contact-form .full { grid-column: 1 / -1; }
-.contact-form input, .contact-form textarea {
-  width: 100%; font: inherit; padding: 13px 18px; border: 1px solid #ddd; border-radius: 20px; resize: none;
-}
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); }
-.contact-form button {
-  justify-self: center; grid-column: 1 / -1; border: 0; border-radius: 30px; cursor: pointer;
-  background: var(--accent); color: #fff; padding: 15px 40px; font-family: inherit; font-weight: 700; font-size: 12px;
-  text-transform: uppercase; letter-spacing: 1px;
-}
-@media (max-width: 600px) { .contact-form { grid-template-columns: 1fr; } }
 
 /* ---------- blog ---------- */
 .post-list { list-style: none; padding: 0; }
