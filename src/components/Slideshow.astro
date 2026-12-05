@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { Chapter } from '../lib/photos';
+
+interface Props { chapter: Chapter }
+const { chapter } = Astro.props;
+const widthsFor = (w: number) => [...[640, 1024, 1600].filter((x) => x < w), Math.min(w, 2400)];
+---
+<main class="slides" aria-label={chapter.name}>
+  {chapter.photos.map((p, i) => (
+    <section class="slide" id={`slide-${i + 1}`}>
+      <Image
+        class="slide-img"
+        src={p.image}
+        alt={p.title}
+        widths={widthsFor(p.image.width)}
+        sizes="100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+      />
+      <div class="caption">
+        <h2>{p.title}{p.captionHtml ? ':' : ''}</h2>
+        {p.captionHtml && <div class="caption-text" set:html={p.captionHtml} />}
+      </div>
+    </section>
+  ))}
+  <button class="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7" /></svg></button>
+</main>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLElement>('.slide')];
+  const next = document.querySelector<HTMLButtonElement>('.next')!;
+  let current = 0;
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('active');
+          current = slides.indexOf(e.target as HTMLElement);
+          next.classList.toggle('last', current === slides.length - 1);
+        } else {
+          e.target.classList.remove('active');
+        }
+      }
+    },
+    { threshold: 0.6 },
+  );
+  slides.forEach((s) => io.observe(s));
+
+  next.addEventListener('click', () => {
+    const target = current === slides.length - 1 ? slides[0] : slides[current + 1];
+    target?.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>

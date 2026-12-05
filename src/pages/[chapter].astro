@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import Slideshow from '../components/Slideshow.astro';
+import { loadChapters, type Chapter } from '../lib/photos';
+
+// Every chapter gets /<slug>/ (the home chapter is also served at /).
+export const getStaticPaths = (async () =>
+  (await loadChapters()).map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }))) satisfies GetStaticPaths;
+
+const { chapter } = Astro.props as { chapter: Chapter };
+---
+<Base title={chapter.name} bodyClass="gallery">
+  <Slideshow chapter={chapter} />
+</Base>

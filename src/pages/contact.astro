@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Contact">
+  <main class="page">
+    <form class="contact-form" action={SITE.contactAction} method="POST">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" required />
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" required />
+      <input class="full" type="text" name="subject" placeholder="Subject" aria-label="Subject" />
+      <textarea class="full" name="message" rows="6" placeholder="Message" aria-label="Message" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+  </main>
+</Base>
