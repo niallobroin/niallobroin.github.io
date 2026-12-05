@@ -41,9 +41,6 @@ As the boat navigated around the cliffs, it was hit with a sudden and surprising
 
 # Dive
 
-## Dive
-![](dive/1459326912356.jpeg)
-
 ## Just Chillin
 ![](dive/1464076754017.jpeg)
 Arctic Circle Diving Under Ice in the White Sea.
@@ -56,9 +53,6 @@ lie in plains under the water, Creating a perception of infinity, and the cosmos
 
 ## Bubble Reflection
 ![](dive/bubble.jpg)
-
-## All Seeing
-![](dive/allseeing.JPG)
 
 
 # Mountain
@@ -83,9 +77,6 @@ Taken from just below the summit of Denali, this ridge is the most exciting part
 If you fall to the right, its 3000m down, and if you fall to the left its 4000m down.
 Best advice is to fall to the left as you will live longer.
 
-## Light and Dark
-![](mountain/CIMG2126.jpeg)
-
 ## Shadows
 ![](mountain/CIMG2407.jpeg)
 Clouds below, mountains above, and the humans are just shadows
@@ -97,9 +88,6 @@ Look for climbers on the trail about 1000m below in the bottom right of the imag
 
 
 # Travel
-
-## Japan
-![](travel/IMG_0115.JPG)
 
 ## Madain Salih
 ![](travel/Medin+Salah.jpg)

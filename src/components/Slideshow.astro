@@ -9,6 +9,7 @@ const widthsFor = (w: number) => [...[640, 1024, 1600].filter((x) => x < w), Mat
 <main class="slides" aria-label={chapter.name}>
   {chapter.photos.map((p, i) => (
     <section class="slide" id={`slide-${i + 1}`}>
+      <div class="slide-frame">
       <Image
         class="slide-img"
         src={p.image}
@@ -18,9 +19,12 @@ const widthsFor = (w: number) => [...[640, 1024, 1600].filter((x) => x < w), Mat
         loading={i === 0 ? 'eager' : 'lazy'}
         fetchpriority={i === 0 ? 'high' : 'auto'}
       />
+      </div>
       <div class="caption">
-        <h2>{p.title}{p.captionHtml ? ':' : ''}</h2>
-        {p.captionHtml && <div class="caption-text" set:html={p.captionHtml} />}
+        <div class="caption-inner">
+          <h2>{p.title}</h2>
+          {p.captionHtml && <div class="caption-text" set:html={p.captionHtml} />}
+        </div>
       </div>
     </section>
   ))}
