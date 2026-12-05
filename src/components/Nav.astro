@@ -1,0 +1,31 @@
+---
+import { loadChapters } from '../lib/photos';
+import { SITE, BLOG_ENABLED } from '../config';
+
+const chapters = (await loadChapters());
+const links = [
+  ...chapters.map((c) => ({ label: c.name, href: c.isHome ? '/' : `/${c.slug}/` })),
+  ...(BLOG_ENABLED ? [{ label: 'Blog', href: '/blog/' }] : []),
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="site-nav">
+  <a class="brand" href="/">{SITE.name}</a>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+  <nav>
+    <ul id="nav-links">
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  btn.addEventListener('click', () => {
+    const open = document.querySelector('.site-nav')!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

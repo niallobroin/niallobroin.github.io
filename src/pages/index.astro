@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Slideshow from '../components/Slideshow.astro';
+import { loadChapters } from '../lib/photos';
+
+const chapter = (await loadChapters()).find((c) => c.isHome)!;
+---
+<Base title={chapter.name} bodyClass="gallery">
+  <Slideshow chapter={chapter} />
+</Base>
